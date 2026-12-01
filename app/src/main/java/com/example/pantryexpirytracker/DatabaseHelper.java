@@ -11,6 +11,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // the database file and its version
     private static final String DB_NAME = "Pantry_Expiry_Tracker.db";
     private static final int DB_VERSION = 1;
+    private static DatabaseHelper instance;
+
 
     // table and column names for categories tables
     public static final String TABLE_CATEGORIES = "categories";
@@ -35,20 +37,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_ITEMADDEDAT ="item_added_at";
 
     private static final String CREATE_ITEM =
-            "CREATE TABLE" + TABLE_ITEMS + " ("
-                    + COL_ITEMID + "INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    + COL_FK_CATEGORYID+ "INTEGER NOT NULL, "
-                    + COL_ITEMNAME + "TEXT NOT NULL, "
-                    + COL_ITEMQTY + "quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity >= 0), "
-                    + COL_ITEMUNIT + "unit TEXT, " //e.g. pcs, pack, kg, bottle
-                    + COL_ITEMSTORAGE + "storage TEXT NOT NULL DEFAULT 'Pantry'"
-                    + "CHECK (storage IN ('Fridge','Freezer','Pantry')), "
-                    + COL_ITEMEXPIRY + "TEXT NOT NULL, "
-                    + COL_ITEMSTATUS + "TEXT NOT NULL DEFAULT 'IN_STOCK'"
-                    + "CHECK (status IN ('IN_STOCK','USED','DISCARDED')), "
-                    + COL_ITEMADDEDAT + "added_at TEXT NOT NULL DEFAULT (datetime('now','localtime')), "
-                    + "FOREIGN KEY ("+ COL_FK_CATEGORYID +") REFERENCES" + TABLE_CATEGORIES +"(" + COL_FK_CATEGORYID + ")"
-                    + "ON DELETE RESTRICT)";
+            "CREATE TABLE " + TABLE_ITEMS + " ("
+                    + COL_ITEMID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + COL_FK_CATEGORYID+ " INTEGER NOT NULL, "
+                    + COL_ITEMNAME + " TEXT NOT NULL, "
+                    + COL_ITEMQTY + " INTEGER NOT NULL DEFAULT 1 CHECK (" + COL_ITEMQTY + " >= 0), "
+                    + COL_ITEMUNIT + " TEXT, " //e.g. pcs, pack, kg, bottle
+                    + COL_ITEMSTORAGE + " TEXT NOT NULL DEFAULT 'Pantry'"
+                    + " CHECK (" +COL_ITEMSTORAGE+ " IN ('Fridge','Freezer','Pantry')), "
+                    + COL_ITEMEXPIRY + " TEXT NOT NULL, "
+                    + COL_ITEMSTATUS + " TEXT NOT NULL DEFAULT 'IN_STOCK'"
+                    + " CHECK (" + COL_ITEMSTATUS + " IN ('IN_STOCK','USED','DISCARDED')), "
+                    + COL_ITEMADDEDAT + "  TEXT NOT NULL DEFAULT (datetime('now','localtime')), "
+                    + " FOREIGN KEY ("+ COL_FK_CATEGORYID +") REFERENCES " + TABLE_CATEGORIES +"(" + COL_FK_CATEGORYID + ")"
+                    + " ON DELETE RESTRICT)";
 
     //table and column name for shopping_list
     public static final String TABLE_SHOPPING_LIST ="shopping_list";
@@ -59,17 +61,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_LISTISBOUGHT ="is_bought";
 
     private static final String CREATE_SHOPPING_LIST =
-            "CREATE TABLE" + TABLE_SHOPPING_LIST + "("
-            + COL_LISTID + "INTEGER PRIMARY KEY AUTOINCREMENT, "
-            + COL_FK_ITEMID + "INTEGER, "
-            + COL_LISTITEMNAME + "TEXT NOT NULL, "
-            + COL_LISTQTY + "INTEGER NOT NULL DEFAULT 1, "
-            + COL_LISTISBOUGHT + "INTEGER NOT NULL DEFAULT 0 CHECK (is_bought IN (0,1)), "
-        + "FOREIGN KEY (item_id) REFERENCES items(item_id) ON DELETE SET NULL)";
+            "CREATE TABLE " + TABLE_SHOPPING_LIST + "("
+            + COL_LISTID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + COL_FK_ITEMID + " INTEGER, "
+            + COL_LISTITEMNAME + " TEXT NOT NULL, "
+            + COL_LISTQTY + " INTEGER NOT NULL DEFAULT 1, "
+            + COL_LISTISBOUGHT + " INTEGER NOT NULL DEFAULT 0 CHECK (is_bought IN (0,1)), "
+        + "FOREIGN KEY (" + COL_FK_ITEMID + ") REFERENCES items(" + COL_FK_ITEMID + ") ON DELETE SET NULL)";
 
 
-    public DatabaseHelper(@Nullable Context context, @Nullable String name, @Nullable SQLiteDatabase.CursorFactory factory, int version) {
+    public DatabaseHelper(@Nullable Context context) {
         super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    public static synchronized DatabaseHelper getInstance(Context context) {
+        if (instance == null) {
+            instance = new DatabaseHelper(context.getApplicationContext());
+        }
+        return instance;
     }
 
     //enforce FKs constraints
@@ -88,8 +97,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CATEGORIES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ITEMS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_SHOPPING_LIST);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ITEMS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CATEGORIES);
+        onCreate(db);
     }
 }
