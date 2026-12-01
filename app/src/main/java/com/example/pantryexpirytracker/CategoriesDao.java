@@ -51,19 +51,18 @@ public class CategoriesDao {
     }
 
     // returns true if the id exists and the row was written
-    public boolean update(long categoryId, String newName) {
+    public int update(long categoryId, String newName) {
         ContentValues values = new ContentValues();
         values.put(DatabaseHelper.COL_CATEGORYNAME, newName);
 
         try {
-            int rows = dbHelper.getWritableDatabase().update(
+            return dbHelper.getWritableDatabase().update(
                     DatabaseHelper.TABLE_CATEGORIES,
                     values,
                     DatabaseHelper.COL_CATEGORYID + " = ?",
                     new String[]{ String.valueOf(categoryId) });
-            return rows > 0;
         } catch (SQLiteConstraintException e) {
-            return false;
+            return -1;
         }
     }
 
