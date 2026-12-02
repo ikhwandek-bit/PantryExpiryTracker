@@ -1,4 +1,4 @@
-package com.example.pantryexpirytracker;
+package com.example.pantryexpirytracker.Dao;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -6,22 +6,15 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteConstraintException;
 import android.database.sqlite.SQLiteDatabase;
 
+import com.example.pantryexpirytracker.DatabaseHelper;
+import com.example.pantryexpirytracker.model.Category;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class CategoriesDao {
 
     private final DatabaseHelper dbHelper;
-
-    public static class Category {
-        public final long id;
-        public final String name;
-
-        public Category(long id, String name) {
-            this.id = id;
-            this.name = name;
-        }
-    }
 
     public CategoriesDao(Context context) {
         this.dbHelper = DatabaseHelper.getInstance(context);
