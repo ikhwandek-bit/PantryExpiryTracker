@@ -66,8 +66,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             + COL_FK_ITEMID + " INTEGER, "
             + COL_LISTITEMNAME + " TEXT NOT NULL, "
             + COL_LISTQTY + " INTEGER NOT NULL DEFAULT 1 CHECK (" + COL_LISTQTY + " >= 1), "
-            + COL_LISTISBOUGHT + " INTEGER NOT NULL DEFAULT 0 CHECK (" + COL_LISTISBOUGHT + "IN (0,1)), "
-        + "FOREIGN KEY (" + COL_FK_ITEMID + ") REFERENCES items(" + COL_FK_ITEMID + ") ON DELETE SET NULL)";
+            + COL_LISTISBOUGHT + " INTEGER NOT NULL DEFAULT 0 CHECK (" + COL_LISTISBOUGHT + " IN (0,1)), "
+        + "FOREIGN KEY (" + COL_FK_ITEMID + ") REFERENCES items(" + COL_ITEMID + ") ON DELETE SET NULL)";
 
 
     public DatabaseHelper(@Nullable Context context) {
