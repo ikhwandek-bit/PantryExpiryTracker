@@ -33,6 +33,18 @@ public class CategoriesDao {
                 categories.add(new Category(cursor.getLong(idIndex), cursor.getString(nameIndex)));
             }
         }
+
+        if (categories.isEmpty()) {
+            String[] defaultCategories = {
+                    "Dairy", "Produce", "Meat", "Bakery",
+                    "Beverages", "Frozen", "Pantry/Canned", "Snacks"
+            };
+            for (String cat : defaultCategories) {
+                insert(cat);
+            }
+            return getAll();
+        }
+
         return categories;
     }
 

@@ -2,4 +2,41 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Warm Terracotta / Food Theme Palette -->
+    <color name="primary">#D84315</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#FFDBCF</color>
+    <color name="on_primary_container">#3B0B00</color>
+
+    <color name="secondary">#77574E</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#FFDBCF</color>
+    <color name="on_secondary_container">#2C160E</color>
+
+    <color name="tertiary">#6C5D2F</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#F6E1A6</color>
+    <color name="on_tertiary_container">#231B00</color>
+
+    <color name="background">#FFF8F6</color>
+    <color name="on_background">#231A17</color>
+    <color name="surface">#FFF8F6</color>
+    <color name="on_surface">#231A17</color>
+    <color name="surface_variant">#F5DED7</color>
+    <color name="on_surface_variant">#53433F</color>
+    <color name="outline">#85736E</color>
+
+    <!-- Dark Theme Colors -->
+    <color name="primary_dark">#FFB5A0</color>
+    <color name="on_primary_dark">#5F1500</color>
+    <color name="primary_container_dark">#832A09</color>
+    <color name="on_primary_container_dark">#FFDBCF</color>
+
+    <color name="background_dark">#1A110F</color>
+    <color name="on_background_dark">#F1DFDA</color>
+    <color name="surface_dark">#1A110F</color>
+    <color name="on_surface_dark">#F1DFDA</color>
+    <color name="surface_variant_dark">#53433F</color>
+    <color name="on_surface_variant_dark">#D8C2BC</color>
 </resources>
