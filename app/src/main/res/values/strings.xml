@@ -1,3 +1,24 @@
 <resources>
-    <string name="app_name">PantryExpiryTracker</string>
+    <string name="app_name">Pantry Expiry Tracker</string>
+    <string name="add_item_title">Add New Item</string>
+    <string name="edit_item_title">Edit Item</string>
+    <string name="item_name_hint">Item Name</string>
+    <string name="category_label">Category</string>
+    <string name="storage_label">Storage Location</string>
+    <string name="quantity_hint">Quantity</string>
+    <string name="unit_hint">Unit (e.g. pcs, pack, kg, bottle)</string>
+    <string name="expiry_date_hint">Expiry Date (YYYY-MM-DD)</string>
+    <string name="btn_save_add">Add Item</string>
+    <string name="btn_save_update">Update Item</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Error Messages -->
+    <string name="err_item_name_empty">Please enter an item name</string>
+    <string name="err_quantity_invalid">Quantity must be a positive integer</string>
+    <string name="err_date_empty">Please select an expiry date</string>
+    <string name="err_date_past">Expiry date must be today or in the future</string>
+    <string name="err_category_empty">Please select a valid category</string>
+
+    <string name="msg_item_added">Item added successfully!</string>
+    <string name="msg_item_updated">Item updated successfully!</string>
 </resources>
