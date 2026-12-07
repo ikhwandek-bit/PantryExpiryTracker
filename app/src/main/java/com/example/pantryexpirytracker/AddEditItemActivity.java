@@ -10,6 +10,9 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.pantryexpirytracker.Dao.CategoriesDao;
 import com.example.pantryexpirytracker.Dao.ItemsDao;
@@ -50,6 +53,12 @@ public class AddEditItemActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_edit_item);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.addEditItem), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         categoriesDao = new CategoriesDao(this);
         itemsDao = new ItemsDao(this);
