@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Pantry Expiry Tracker</string>
     <string name="add_item_title">Add New Item</string>
+    <string name="shopping_list">Shopping List</string>
     <string name="edit_item_title">Edit Item</string>
     <string name="item_name_hint">Item Name</string>
     <string name="category_label">Category</string>

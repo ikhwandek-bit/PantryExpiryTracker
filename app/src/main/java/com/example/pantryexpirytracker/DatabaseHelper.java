@@ -10,7 +10,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // the database file and its version
     private static final String DB_NAME = "Pantry_Expiry_Tracker.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
     private static DatabaseHelper instance;
 
 
@@ -70,6 +70,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         + "FOREIGN KEY (" + COL_FK_ITEMID + ") REFERENCES items(" + COL_ITEMID + ") ON DELETE SET NULL)";
 
 
+    private static final String INSERT_DEFAULT_CATEGORIES =
+            "INSERT INTO " + TABLE_CATEGORIES + " (" + COL_CATEGORYNAME + ") VALUES "
+                    + "('Dairy'), ('Produce'), ('Meat'), ('Bakery'), "
+                    + "('Beverages'), ('Frozen'), ('Pantry/Canned'), ('Snacks');";
+
+    private static final String INSERT_INITIAL_ITEMS =
+            "INSERT INTO " + TABLE_ITEMS + " ("
+                    + COL_FK_CATEGORYID + ", "
+                    + COL_ITEMNAME + ", "
+                    + COL_ITEMQTY + ", "
+                    + COL_ITEMUNIT + ", "
+                    + COL_ITEMSTORAGE + ", "
+                    + COL_ITEMEXPIRY + ", "
+                    + COL_ITEMSTATUS + ") VALUES "
+                    + "((SELECT " + COL_CATEGORYID + " FROM " + TABLE_CATEGORIES + " WHERE " + COL_CATEGORYNAME + " = 'Pantry/Canned'), 'Flour', 1, 'pack', 'Pantry', '2026-12-02', 'IN_STOCK'), "
+                    + "((SELECT " + COL_CATEGORYID + " FROM " + TABLE_CATEGORIES + " WHERE " + COL_CATEGORYNAME + " = 'Pantry/Canned'), 'Corn', 1, 'can', 'Pantry', '2027-01-04', 'IN_STOCK'), "
+                    + "((SELECT " + COL_CATEGORYID + " FROM " + TABLE_CATEGORIES + " WHERE " + COL_CATEGORYNAME + " = 'Meat'), 'Meat', 1, 'kg', 'Freezer', '2026-06-23', 'IN_STOCK');";
+
+
     public DatabaseHelper(@Nullable Context context) {
         super(context, DB_NAME, null, DB_VERSION);
     }
@@ -93,6 +112,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_CATEGORIES);
         db.execSQL(CREATE_ITEM);
         db.execSQL(CREATE_SHOPPING_LIST);
+
+        db.execSQL(INSERT_DEFAULT_CATEGORIES);
+        db.execSQL(INSERT_INITIAL_ITEMS);
     }
 
     @Override
