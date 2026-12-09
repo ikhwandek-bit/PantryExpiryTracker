@@ -139,6 +139,35 @@ public class ItemsDao {
         return update(itemId, values) > 0;
     }
 
+
+    // Only allows IN_STOCK -> USED or DISCARDED
+    public boolean transitionStatus(long itemId, String newStatus) {
+
+        if (!STATUS_USED.equals(newStatus)
+                && !STATUS_DISCARDED.equals(newStatus)) {
+            return false;
+        }
+
+        ContentValues values = new ContentValues();
+        values.put(DatabaseHelper.COL_ITEMSTATUS, newStatus);
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+        int rows = db.update(
+                DatabaseHelper.TABLE_ITEMS,
+                values,
+                DatabaseHelper.COL_ITEMID + " = ? AND "
+                        + DatabaseHelper.COL_ITEMSTATUS + " = ?",
+                new String[]{
+                        String.valueOf(itemId),
+                        STATUS_IN_STOCK
+                }
+        );
+
+        return rows > 0;
+    }
+
+
     public static boolean isValidStatus(String status) {
         return STATUS_IN_STOCK.equals(status)
                 || STATUS_USED.equals(status)
